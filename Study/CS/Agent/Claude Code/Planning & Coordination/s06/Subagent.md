@@ -10,7 +10,7 @@ Agent 在修一个 bug。为了追踪调用链，它读取了许多文件；每�
 
 ## 解决方案
 
-![[Pasted image 20261102201008.png]]
+![Pasted image 20261102201008](image/Pasted%20image%2020261102201008.png)
 调用 `task` 时，会同步运行一个使用全新 `messages[]` 的嵌套 Agent Loop。循环结束后，它的最终文本会成为父对话中的工具结果。
 
 这里隔离的是消息，不是进程或文件系统。父 Agent 与子 Agent 共享 `WORKDIR`，写文件和命令仍会影响同一个工作区。子 Agent 拥有五个基础工具，但没有 `task`；它的工具调用与父 Agent 使用同一组权限和生命周期 Hooks。
@@ -86,9 +86,9 @@ tools也分为了2种，一个是base_tool,一个是task_tool
 
 
 ## 流程图
-![[Pasted image 20261102202117.png]]
+![Pasted image 20261102202117](image/Pasted%20image%2020261102202117.png)
 
-![[Pasted image 20261102202153.png]]
+![Pasted image 20261102202153](image/Pasted%20image%2020261102202153.png)
 
 `execute_tool()`
 	出现了这个函数，其实这个在loop主循环里就有，但这次把它单独写成函数，是为了方便复用，子代理和agent_loop一样，是共用同一套工具的，也因此需要`execute_tool()`为了防止重复造轮子，把它从agent_loop里抽出来

@@ -22,7 +22,7 @@ SYSTEM = (
 
 ## 解决方案
 
-![[Pasted image 20261105100242.png]]
+![Pasted image 20261105100242](image/Pasted%20image%2020261105100242.png)
 
 启动时，`SkillLoader` 扫描 `skills/*/SKILL.md`，读取 YAML frontmatter 中的 `name` 和 `description`，并把这份目录加入 system prompt。模型需要完整说明时，调用 `load_skill(name)`；返回的 `SKILL.md` 作为 `tool_result` 追加到消息列表。
 
