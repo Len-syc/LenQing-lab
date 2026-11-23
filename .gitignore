@@ -1,0 +1,7 @@
+# Python
+__pycache__/
+*.pyc
+
+# Compiled C binaries
+*.exe
+*.o
