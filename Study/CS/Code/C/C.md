@@ -57,7 +57,7 @@ const
 
 
 
-![Pasted image 20260618164101](image/Pasted%20image%2020260618164101.png)
+![Pasted image 20260618164101](Image/Pasted%20image%2020260618164101.png)
 
 
 
@@ -69,7 +69,7 @@ const
 我不理解，在输入时，用到lf，输出时用到f?,似乎来看并不需要那么的严谨
 
   
-![Pasted image 20261031154342](image/Pasted%20image%2020261031154342.png)
+![Pasted image 20261031154342](Image/Pasted%20image%2020261031154342.png)
   
 
   
@@ -130,14 +130,14 @@ _**由于浮点数和整数的内存存储结构（IEEE 754 与 补码）完全�
 
 
 
-![Pasted image 20260910225558](image/Pasted%20image%2020260910225558.png)
+![Pasted image 20260910225558](Image/Pasted%20image%2020260910225558.png)
 
 
 
 
-![Pasted image 20260910225633](image/Pasted%20image%2020260910225633.png)一字节为8比特
+![Pasted image 20260910225633](Image/Pasted%20image%2020260910225633.png)一字节为8比特
 也就是 1B = 7b
-![Pasted image 20260910230702](image/Pasted%20image%2020260910230702.png)
+![Pasted image 20260910230702](Image/Pasted%20image%2020260910230702.png)
 
 原来程序后缀 32bit和64bit是这个意思
 
@@ -146,18 +146,18 @@ _**由于浮点数和整数的内存存储结构（IEEE 754 与 补码）完全�
 ### 6.2.3 - 6.2.4
 补码，编码，目前只解释了补码的意思，什么是编码，比如说，一个负数要在二进制里面怎么表达呢？用 00000000 - 二进制数字，然后出来的结果就是它所表示的二进制，既然补码有个补字，说明肯定有区别，所以在表示出来的二进制里面，还有一个前缀来表示说，我就是负的。
 这里还有一个小case，为什么是八位数，因为一个数字就是一个Byte，而一个Byte就是8bit
-![Pasted image 20260911095410](image/Pasted%20image%2020260911095410.png)
+![Pasted image 20260911095410](Image/Pasted%20image%2020260911095410.png)
 
 我们注意到，c的值是-1，i的值是255，为什么呢，因为char只支持1B，也就是8b，而int是4B，也就是32b，然后255的二进制对应的是char里面-1的二进制，所以显示的结果就是-1，而对int来说，255足够小，在它的范围之内，所以可以表达出255
 
-![Pasted image 20260911103514](image/Pasted%20image%2020260911103514.png)
+![Pasted image 20260911103514](Image/Pasted%20image%2020260911103514.png)
 
 
 观察到，其实-1和255的二进制是一样的，之所以表达的不一样，是看待的角度不一样，把它当作补码是-1，当作是二进制的话是255，所以说，这时候就需要引进**unsigned** 告诉编译器，把它当作二进制来看待，这时候，char的范围就会变大，从-128-127变到0-255
-![Pasted image 20260911103918](image/Pasted%20image%2020260911103918.png)
+![Pasted image 20260911103918](Image/Pasted%20image%2020260911103918.png)
 
 
-![Pasted image 20260911104122](image/Pasted%20image%2020260911104122.png)
+![Pasted image 20260911104122](Image/Pasted%20image%2020260911104122.png)
 太他妈神奇了，原来是这样子，也就是说，如果-128-1 那结果就是127
 ``` C
 	char c = -128;
@@ -166,7 +166,7 @@ _**由于浮点数和整数的内存存储结构（IEEE 754 与 补码）完全�
 
 ```
 然后如果是127+1，那结果就是-128，太神奇了 
-![Pasted image 20260911113447](image/Pasted%20image%2020260911113447.png)
+![Pasted image 20260911113447](Image/Pasted%20image%2020260911113447.png)
 然后这里有一个小坑，也就是**整型提升**这是什么意思呢？
 ``` C
     char c = 127;
@@ -205,7 +205,7 @@ _**由于浮点数和整数的内存存储结构（IEEE 754 与 补码）完全�
 
 
 ### 案例
-![Pasted image 20260911113806](image/Pasted%20image%2020260911113806.png)
+![Pasted image 20260911113806](Image/Pasted%20image%2020260911113806.png)
 这一段代码就是利用了整数越界，也就是说，一直+1，直到发生了越界，这时候就会发生和上面那个`127+1=-128`的情况，这时候，a就是小于0，然后再后退一步，回到发生整数越界之前的那一个数，这个数就是这个数据类型的最大数，太神奇了。
 
 
@@ -232,7 +232,7 @@ int main(){
 
 
 ### 6.2.5
-![Pasted image 20260911121220](image/Pasted%20image%2020260911121220.png)
+![Pasted image 20260911121220](Image/Pasted%20image%2020260911121220.png)
 
 
 ``` C
@@ -244,11 +244,11 @@ int main(){
 ```
 简单谈论一下为什么结果会是这个，为什么会死int的最大数，因为a是char类型的，而输出又需要U char的，众所周知，U char是没有复数的，所以只能转为int的了
 其实这时候就是U int，因为a转进去printf的时候就已经是int了，然后前面又需要%u，所以就是U int
-![Pasted image 20260911124504](image/Pasted%20image%2020260911124504.png)
+![Pasted image 20260911124504](Image/Pasted%20image%2020260911124504.png)
 
 不管你在计算机内部是什么数，最重要的是你怎么去看他，也就是怎么输出
 
-![Pasted image 20260911125038](image/Pasted%20image%2020260911125038.png)
+![Pasted image 20260911125038](Image/Pasted%20image%2020260911125038.png)
 十进制是0开头，十二进制是0x开头
 然后关于printf的输出格式，直接记对应的缩写就可以，比如hex->x 十六进制，然后octal -> o 八进制
 
@@ -263,7 +263,7 @@ float和double还是有着无法表达的数字，在某一个区间，拥有无
 `printf("%.3f")`   保留后三位数，四舍五入
 
 
-![Pasted image 20260912001336](image/Pasted%20image%2020260912001336.png)
+![Pasted image 20260912001336](Image/Pasted%20image%2020260912001336.png)
 
 
 例如
@@ -272,14 +272,14 @@ float和double还是有着无法表达的数字，在某一个区间，拥有无
 12.0 / 0.0 = inf
 -12.0 / 0.0 = -inf
 0.0 / 0.0 = nan
-![Pasted image 20260912001506](image/Pasted%20image%2020260912001506.png)
+![Pasted image 20260912001506](Image/Pasted%20image%2020260912001506.png)
 
 
-![Pasted image 20260912001640](image/Pasted%20image%2020260912001640.png)
+![Pasted image 20260912001640](Image/Pasted%20image%2020260912001640.png)
 
 
 
-![Pasted image 20260912002209](image/Pasted%20image%2020260912002209.png)
+![Pasted image 20260912002209](Image/Pasted%20image%2020260912002209.png)
 
 
 
@@ -299,7 +299,7 @@ int main(){
 所以说，字符也可以进行运算，比如`A`+ 1 = 50,然后输出的就是`B`,也就是50
 
 
-![Pasted image 20260912140547](image/Pasted%20image%2020260912140547.png)
+![Pasted image 20260912140547](Image/Pasted%20image%2020260912140547.png)
 
 
 		/b是表示回退一格,但不删除
@@ -314,66 +314,31 @@ int main(){
 ```
 
 
-![Pasted image 20260912142047](image/Pasted%20image%2020260912142047.png)
+![Pasted image 20260912142047](Image/Pasted%20image%2020260912142047.png)
 
 * 对于 printf，任何小于int的类型都会被转化为int，floa会被转化为double
 * 但如果scanf要输入short，要使用%hd
 
 
-![Pasted image 20260912143336](image/Pasted%20image%2020260912143336.png)
+![Pasted image 20260912143336](Image/Pasted%20image%2020260912143336.png)
 
 
 
-![Pasted image 20260912143829](image/Pasted%20image%2020260912143829.png)
+![Pasted image 20260912143829](Image/Pasted%20image%2020260912143829.png)
 
 
 
-![Pasted image 20260912150347](image/Pasted%20image%2020260912150347.png)
+![Pasted image 20260912150347](Image/Pasted%20image%2020260912150347.png)
 
 
 
 
 
-![Pasted image 20260912151336](image/Pasted%20image%2020260912151336.png)
+![Pasted image 20260912151336](Image/Pasted%20image%2020260912151336.png)
 
 
 
-![Pasted image 20260912152342](image/Pasted%20image%2020260912152342.png)
+![Pasted image 20260912152342](Image/Pasted%20image%2020260912152342.png)
 
 
-
-### 13.1.1
-格式化输入输出
-![Pasted image 20260912154422](image/Pasted%20image%2020260912154422.png)
-
-
-
-  ![Pasted image 20260912155001](image/Pasted%20image%2020260912155001.png)
-
-
-
- ``` C
- printf("%09d",123); //-->000000123
- printf("%9d",123); //-->      123
- printf("%+9d",123);//-->     +123 
- printf("%+-9d",123);//-->+123
- printf("%9.2f",123.0);//-->   123.00
- ```
-
-
-![Pasted image 20260912155520](image/Pasted%20image%2020260912155520.png)
-
-
-所以`*`是什么意思呢
-正如上面所示，我们使用了`printf("%9d",123)`来输出了`      123`
-然后如果使用`*`，就代表了占位符，也就可以传入参数了，这时候就可以灵活自定义需要几个空格了 
-``` C
-int a = 9;
-printf("%*d",a,123) //-->      123
-```
-
-`*`对应了`number`
-如上面的例子所示，然后`.*`也同理，对应的就是`.number`
-
-![Pasted image 20260912160521](image/Pasted%20image%2020260912160521.png)
 
